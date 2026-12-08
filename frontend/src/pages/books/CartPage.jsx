@@ -191,7 +191,7 @@ const CartPage = () => {
                 title: "Vui lòng đăng nhập",
                 text: "Bạn cần đăng nhập để đặt hàng",
                 icon: "warning",
-                confirmButtonColor: "#3085d6",
+                confirmButtonColor: "#1f2b4d",
                 confirmButtonText: "Đăng nhập"
             });
             navigate('/login');
@@ -255,7 +255,7 @@ const CartPage = () => {
                     ${paymentMethod === 'bank_transfer' ? '<p class="mt-2 text-sm text-gray-600">Vui lòng chuyển khoản theo thông tin đã cung cấp</p>' : ''}
                 `,
                 icon: "success",
-                confirmButtonColor: "#3085d6",
+                confirmButtonColor: "#1f2b4d",
                 confirmButtonText: "Xem đơn hàng"
             });
             
@@ -560,7 +560,7 @@ const CartPage = () => {
                             title: "Vui lòng đăng nhập",
                             text: "Bạn cần đăng nhập để đặt hàng",
                             icon: "warning",
-                            confirmButtonColor: "#3085d6",
+                            confirmButtonColor: "#1f2b4d",
                             confirmButtonText: "Đăng nhập"
                           });
                           navigate('/login');

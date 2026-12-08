@@ -317,7 +317,7 @@ const ManageUsers = () => {
             <section className="py-1">
                 <div className="w-full mb-12 px-0 mx-auto">
                     <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-lg rounded-lg border border-gray-200">
-                        <div className="rounded-t mb-0 px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+                        <div className="rounded-t mb-0 px-6 py-4 border-b border-gray-200 bg-white">
                             <div className="flex flex-wrap items-center">
                                 <div className="relative w-full px-4 max-w-full flex-grow flex-1">
                                     <div className="flex items-center">

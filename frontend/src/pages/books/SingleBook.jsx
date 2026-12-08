@@ -83,7 +83,7 @@ const SingleBook = () => {
                 icon: 'warning',
                 title: 'Vui lòng đăng nhập',
                 text: 'Bạn cần đăng nhập để thêm sách vào yêu thích',
-                confirmButtonColor: '#8b5cf6',
+                confirmButtonColor: '#1f2b4d',
             });
             return;
         }

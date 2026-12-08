@@ -126,7 +126,7 @@ const ManageBooks = () => {
         </div>
         <Link 
           to="/dashboard/add-new-book" 
-          className="inline-flex items-center px-5 py-3 text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg"
+          className="inline-flex items-center px-5 py-3 text-white bg-ink hover:bg-purple-700 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg"
         >
           <HiViewGridAdd className="h-5 w-5 mr-2" />
           Thêm sách mới
@@ -230,7 +230,7 @@ const ManageBooks = () => {
       <section className="py-1">
         <div className="w-full mb-12 px-0 mx-auto">
           <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-lg rounded-lg border border-gray-200">
-            <div className="rounded-t mb-0 px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+            <div className="rounded-t mb-0 px-6 py-4 border-b border-gray-200 bg-white">
               <div className="flex flex-wrap items-center">
                 <div className="relative w-full px-4 max-w-full flex-grow flex-1">
                   <div className="flex items-center">

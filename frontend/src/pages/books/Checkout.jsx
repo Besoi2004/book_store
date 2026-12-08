@@ -79,7 +79,7 @@ const Checkout = () => {
                                 <p class="mt-2 text-purple-600">🎉 Chúc mừng! Bạn đã lên hạng ${response.data.tier === 'silver' ? 'Bạc' : response.data.tier === 'gold' ? 'Vàng' : 'Kim Cương'}!</p>
                             `,
                             icon: "success",
-                            confirmButtonColor: "#3085d6",
+                            confirmButtonColor: "#1f2b4d",
                             confirmButtonText: "Xem đơn hàng"
                         });
                     } else {
@@ -90,7 +90,7 @@ const Checkout = () => {
                                 <p class="mt-2 text-green-600 font-bold">+${pointsToAdd} điểm thưởng</p>
                             `,
                             icon: "success",
-                            confirmButtonColor: "#3085d6",
+                            confirmButtonColor: "#1f2b4d",
                             confirmButtonText: "Xem đơn hàng"
                         });
                     }
@@ -101,7 +101,7 @@ const Checkout = () => {
                         title: "Đơn hàng đã được xác nhận!",
                         text: "Đơn hàng của bạn đã được đặt thành công!",
                         icon: "success",
-                        confirmButtonColor: "#3085d6",
+                        confirmButtonColor: "#1f2b4d",
                         confirmButtonText: "Xem đơn hàng"
                     });
                 }
@@ -110,7 +110,7 @@ const Checkout = () => {
                     title: "Đơn hàng đã được xác nhận!",
                     text: "Đơn hàng của bạn đã được đặt thành công!",
                     icon: "success",
-                    confirmButtonColor: "#3085d6",
+                    confirmButtonColor: "#1f2b4d",
                     confirmButtonText: "Xem đơn hàng"
                 });
             }

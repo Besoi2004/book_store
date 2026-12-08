@@ -86,7 +86,7 @@ const ManageForms = () => {
             showCancelButton: true,
             confirmButtonText: isReply ? 'Gửi phản hồi' : 'Cập nhật',
             cancelButtonText: 'Hủy',
-            confirmButtonColor: '#8B5CF6',
+            confirmButtonColor: '#1f2b4d',
             ...(isReply && {
                 icon: 'info',
                 footer: '<span style="color:#6B7280;font-size:12px">📧 Khách hàng sẽ nhận được thông báo ngay sau khi bạn gửi</span>',
@@ -100,7 +100,7 @@ const ManageForms = () => {
                     icon: 'success',
                     title: 'Thành công!',
                     text: 'Cập nhật trạng thái thành công!',
-                    confirmButtonColor: '#8B5CF6',
+                    confirmButtonColor: '#1f2b4d',
                 });
                 refetch();
             } catch (error) {
@@ -108,7 +108,7 @@ const ManageForms = () => {
                     icon: 'error',
                     title: 'Lỗi!',
                     text: 'Cập nhật trạng thái thất bại. Vui lòng thử lại.',
-                    confirmButtonColor: '#8B5CF6',
+                    confirmButtonColor: '#1f2b4d',
                 });
             }
         }
@@ -134,7 +134,7 @@ const ManageForms = () => {
                     icon: 'success',
                     title: 'Đã xóa!',
                     text: 'Xóa yêu cầu thành công.',
-                    confirmButtonColor: '#8B5CF6',
+                    confirmButtonColor: '#1f2b4d',
                 });
                 refetch();
             } catch (error) {
@@ -142,7 +142,7 @@ const ManageForms = () => {
                     icon: 'error',
                     title: 'Lỗi!',
                     text: 'Xóa yêu cầu thất bại. Vui lòng thử lại.',
-                    confirmButtonColor: '#8B5CF6',
+                    confirmButtonColor: '#1f2b4d',
                 });
             }
         }

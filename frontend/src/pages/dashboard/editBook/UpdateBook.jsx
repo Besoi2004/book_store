@@ -67,7 +67,7 @@ const UpdateBook = () => {
         text: "Your book is updated successfully!",
         icon: "success",
         showCancelButton: true,
-        confirmButtonColor: "#3085d6",
+        confirmButtonColor: "#1f2b4d",
         cancelButtonColor: "#d33",
         confirmButtonText: "Yes, It's Okay!"
       });
@@ -89,7 +89,7 @@ const UpdateBook = () => {
   return (
     <div className="max-w-4xl mx-auto md:p-6 p-3">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl shadow-lg p-6 mb-6">
+      <div className="bg-ink rounded-xl p-6 mb-6">
         <h2 className="text-3xl font-bold text-white flex items-center gap-3">
           <FiEdit3 className="w-8 h-8" />
           Cập nhật thông tin sách
@@ -237,7 +237,7 @@ const UpdateBook = () => {
         <button 
           type="submit" 
           disabled={isUpdating}
-          className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-lg shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 bg-ink hover:bg-purple-700 text-white font-bold rounded-lg shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isUpdating ? (
             <>

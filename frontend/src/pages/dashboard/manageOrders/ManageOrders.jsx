@@ -265,7 +265,7 @@ const ManageOrders = () => {
 
             {/* Bulk Action Toolbar */}
             {selectedOrderIds.length > 0 && (
-                <div className="bg-gradient-to-r from-purple-50 to-blue-50 border-2 border-purple-300 rounded-lg shadow-lg p-4 mb-6 animate-fadeIn">
+                <div className="bg-white border border-ink/10 rounded-lg p-4 mb-6 animate-fadeIn">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                         <div className="flex items-center gap-3">
                             <div className="bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center font-bold">
@@ -305,7 +305,7 @@ const ManageOrders = () => {
                             <button
                                 onClick={handleBulkUpdate}
                                 disabled={getValidBulkStatuses.length === 0}
-                                className={`px-6 py-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold rounded-lg shadow-md transition-all duration-300 ${
+                                className={`px-6 py-2 bg-ink hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition-all duration-300 ${
                                     getValidBulkStatuses.length === 0 ? 'opacity-50 cursor-not-allowed' : ''
                                 }`}
                             >
@@ -385,7 +385,7 @@ const ManageOrders = () => {
 
             {/* Orders Table */}
             <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+                <div className="px-6 py-4 border-b border-gray-200 bg-white">
                     <div className="flex items-center">
                         <MdShoppingCart className="h-6 w-6 text-purple-600 mr-2" />
                         <h3 className="font-bold text-lg text-gray-800">Danh sách đơn hàng</h3>
@@ -507,7 +507,7 @@ const ManageOrders = () => {
                                         {/* Expanded Order Details */}
                                         {expandedOrder === order._id && (
                                             <tr>
-                                                <td colSpan="10" className="px-6 py-5 bg-gradient-to-br from-slate-50 to-blue-50 border-t border-b border-blue-100">
+                                                <td colSpan="10" className="px-6 py-5 bg-surface border-t border-b border-ink/10">
                                                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
                                                         {/* Column 1 - Customer & Order Info */}

@@ -27,7 +27,7 @@ const Points = () => {
                 icon: 'warning',
                 title: 'Vui lòng đăng nhập',
                 text: 'Bạn cần đăng nhập để mở hộp quà!',
-                confirmButtonColor: '#3085d6',
+                confirmButtonColor: '#1f2b4d',
             });
             return;
         }

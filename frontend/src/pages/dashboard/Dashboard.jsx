@@ -20,7 +20,7 @@ ChartJS.register(ArcElement, ChartTooltip, Legend);
 const STATUS_CONFIG = {
     pending:   { label: 'Chờ xử lý',   hexColor: '#EAB308', bg: 'bg-yellow-100', text: 'text-yellow-700' },
     confirmed: { label: 'Đã xác nhận', hexColor: '#3B82F6', bg: 'bg-blue-100',   text: 'text-blue-700'   },
-    shipping:  { label: 'Đang giao',   hexColor: '#A855F7', bg: 'bg-purple-100', text: 'text-purple-700' },
+    shipping:  { label: 'Đang giao',   hexColor: '#3a4a70', bg: 'bg-purple-100', text: 'text-purple-700' },
     delivered: { label: 'Đã giao',     hexColor: '#22C55E', bg: 'bg-green-100',  text: 'text-green-700'  },
     cancelled: { label: 'Đã hủy',      hexColor: '#EF4444', bg: 'bg-red-100',    text: 'text-red-700'    },
 };
@@ -44,27 +44,21 @@ const DOUGHNUT_OPTS = (enabled) => ({
 
 /* ──────────────────────────────────────── */
 
-const KpiCard = ({ icon, gradFrom, gradTo, value, label, sub }) => (
-    <div
-        className="relative overflow-hidden rounded-2xl p-6 text-white shadow-lg"
-        style={{ background: `linear-gradient(135deg, ${gradFrom}, ${gradTo})` }}
-    >
+const KpiCard = ({ icon, value, label, sub }) => (
+    <div className="bg-white rounded-xl border border-ink/10 p-5">
         <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/70 mb-1">{label}</p>
-                <p className="text-2xl font-extrabold leading-tight truncate">{value}</p>
-                {sub && <p className="text-xs mt-2 text-white/60">{sub}</p>}
+                <p className="text-sm text-muted mb-2">{label}</p>
+                <p className="text-2xl font-semibold text-ink leading-tight truncate tabular-nums">{value}</p>
+                {sub && <p className="text-xs mt-2 text-muted">{sub}</p>}
             </div>
-            <div className="shrink-0 bg-white/20 backdrop-blur-sm rounded-xl p-3">{icon}</div>
+            <div className="shrink-0 bg-surface text-ink rounded-lg p-2.5">{icon}</div>
         </div>
-        {/* decorative ring */}
-        <div className="pointer-events-none absolute -bottom-6 -right-6 w-28 h-28 rounded-full border-[6px] border-white/10" />
-        <div className="pointer-events-none absolute -bottom-10 -right-10 w-40 h-40 rounded-full border-[6px] border-white/5" />
     </div>
 );
 
 const Card = ({ title, icon, children, className = '' }) => (
-    <div className={`bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden ${className}`}>
+    <div className={`bg-white rounded-xl border border-ink/10 overflow-hidden ${className}`}>
         {title && (
             <div className="flex items-center gap-2 px-6 py-4 border-b border-gray-100">
                 {icon && <span className="text-gray-400 shrink-0">{icon}</span>}
@@ -236,28 +230,24 @@ const Dashboard = () => {
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
                 <KpiCard
                     icon={<FiBook className="h-6 w-6" />}
-                    gradFrom="#7C3AED" gradTo="#4F46E5"
                     value={data?.totalBooks ?? 0}
                     label="Tổng số sách"
                     sub={`${data?.outOfStockCount ?? 0} sách đang hết hàng`}
                 />
                 <KpiCard
                     icon={<FiDollarSign className="h-6 w-6" />}
-                    gradFrom="#10B981" gradTo="#059669"
                     value={formatVND(totalSales)}
                     label="Tổng doanh thu"
                     sub={`TB ${formatVND(avgOrder)} / đơn`}
                 />
                 <KpiCard
                     icon={<FiShoppingCart className="h-6 w-6" />}
-                    gradFrom="#3B82F6" gradTo="#1D4ED8"
                     value={totalOrders}
                     label="Tổng đơn hàng"
                     sub={`${deliveredPct}% giao thành công`}
                 />
                 <KpiCard
                     icon={<FiUsers className="h-6 w-6" />}
-                    gradFrom="#F59E0B" gradTo="#D97706"
                     value={data?.totalUsers ?? 0}
                     label="Tổng người dùng"
                     sub={cancelledCnt > 0 ? `${cancelledCnt} đơn đã bị hủy` : 'Không có đơn hủy'}
@@ -275,7 +265,7 @@ const Dashboard = () => {
                                     onClick={() => setChartMode('monthly')}
                                     className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
                                         chartMode === 'monthly'
-                                            ? 'bg-purple-600 text-white shadow'
+                                            ? 'bg-ink text-white'
                                             : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
                                     }`}
                                 >Theo tháng</button>
@@ -283,7 +273,7 @@ const Dashboard = () => {
                                     onClick={() => setChartMode('daily')}
                                     className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
                                         chartMode === 'daily'
-                                            ? 'bg-purple-600 text-white shadow'
+                                            ? 'bg-ink text-white'
                                             : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
                                     }`}
                                 >Theo ngày</button>
@@ -330,14 +320,14 @@ const Dashboard = () => {
                         const maxRevenue = catStats[0]?.revenue || 1;
                         const totalSoldAll = catStats.reduce((s, c) => s + c.sold, 0);
                         const BAR_COLORS = [
-                            'from-purple-500 to-indigo-400',
-                            'from-blue-500 to-cyan-400',
-                            'from-emerald-500 to-teal-400',
-                            'from-amber-500 to-yellow-400',
-                            'from-rose-500 to-pink-400',
-                            'from-orange-500 to-amber-400',
-                            'from-sky-500 to-blue-400',
-                            'from-violet-500 to-purple-400',
+                            'bg-[#1f2b4d]',
+                            'bg-[#f7941d]',
+                            'bg-[#4f5f86]',
+                            'bg-[#fbb66c]',
+                            'bg-[#7584a6]',
+                            'bg-[#b45f0b]',
+                            'bg-[#a2adc6]',
+                            'bg-[#2c3a5d]',
                         ];
                         return (
                             <div className="px-6 pt-2 pb-5">
@@ -366,7 +356,7 @@ const Dashboard = () => {
                                             <div key={cat.label}>
                                                 <div className="flex items-center justify-between mb-1.5">
                                                     <div className="flex items-center gap-2 min-w-0">
-                                                        <span className={`shrink-0 inline-block w-2.5 h-2.5 rounded-sm bg-gradient-to-br ${color}`} />
+                                                        <span className={`shrink-0 inline-block w-2.5 h-2.5 rounded-sm ${color}`} />
                                                         <span className="text-sm font-semibold text-gray-700 truncate">{cat.label}</span>
                                                         <span className="text-xs text-gray-400 shrink-0">{cat.count} đầu sách</span>
                                                     </div>
@@ -377,7 +367,7 @@ const Dashboard = () => {
                                                 </div>
                                                 <div className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
                                                     <div
-                                                        className={`h-2.5 rounded-full bg-gradient-to-r ${color} transition-all duration-500`}
+                                                        className={`h-2.5 rounded-full ${color} transition-all duration-500`}
                                                         style={{ width: `${pct}%` }}
                                                     />
                                                 </div>
@@ -560,7 +550,7 @@ const Dashboard = () => {
                                                     onClick={() => setSoldPage(p)}
                                                     className={`px-2.5 py-1 text-xs rounded-lg border transition-all ${
                                                         p === soldPage
-                                                            ? 'bg-purple-600 text-white border-purple-600'
+                                                            ? 'bg-ink text-white border-ink'
                                                             : 'border-gray-200 hover:bg-gray-50 text-gray-600'
                                                     }`}
                                                 >{p}</button>

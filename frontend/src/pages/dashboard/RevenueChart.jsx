@@ -32,8 +32,8 @@ const RevenueChart = ({ monthlySales = [], dailySales = [], mode = 'monthly' }) 
             {
                 label: 'Doanh thu (VNĐ)',
                 data: hasData ? salesData : [0],
-                backgroundColor: 'rgba(99, 102, 241, 0.75)',
-                borderColor: 'rgba(99, 102, 241, 1)',
+                backgroundColor: 'rgba(31, 43, 77, 0.85)',
+                borderColor: 'rgba(31, 43, 77, 1)',
                 borderWidth: 1,
                 borderRadius: 6,
                 borderSkipped: false,
@@ -42,8 +42,8 @@ const RevenueChart = ({ monthlySales = [], dailySales = [], mode = 'monthly' }) 
             {
                 label: 'Số đơn hàng',
                 data: hasData ? orderData : [0],
-                backgroundColor: 'rgba(16, 185, 129, 0.7)',
-                borderColor: 'rgba(16, 185, 129, 1)',
+                backgroundColor: 'rgba(247, 148, 29, 0.8)',
+                borderColor: 'rgba(247, 148, 29, 1)',
                 borderWidth: 1,
                 borderRadius: 6,
                 borderSkipped: false,

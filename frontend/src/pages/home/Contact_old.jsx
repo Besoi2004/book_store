@@ -37,7 +37,7 @@ const Contact = () => {
                 icon: 'success',
                 title: 'Thành công!',
                 text: response.message || 'Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất.',
-                confirmButtonColor: '#8B5CF6',
+                confirmButtonColor: '#1f2b4d',
             })
             
             reset()
@@ -47,7 +47,7 @@ const Contact = () => {
                 icon: 'error',
                 title: 'Lỗi!',
                 text: error?.data?.message || 'Không thể gửi yêu cầu. Vui lòng thử lại sau.',
-                confirmButtonColor: '#8B5CF6',
+                confirmButtonColor: '#1f2b4d',
             })
         }
     }

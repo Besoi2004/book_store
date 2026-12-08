@@ -53,7 +53,7 @@ const AddBook = () => {
                 text: "Your book is uploaded successfully!",
                 icon: "success",
                 showCancelButton: true,
-                confirmButtonColor: "#3085d6",
+                confirmButtonColor: "#1f2b4d",
                 cancelButtonColor: "#d33",
                 confirmButtonText: "Yes, It's Okay!"
               });
@@ -85,7 +85,7 @@ const AddBook = () => {
   return (
     <div className="max-w-4xl mx-auto md:p-6 p-3">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl shadow-lg p-6 mb-6">
+      <div className="bg-ink rounded-xl p-6 mb-6">
         <h2 className="text-3xl font-bold text-white flex items-center gap-3">
           <FiBook className="w-8 h-8" />
           Thêm sách mới
@@ -241,7 +241,7 @@ const AddBook = () => {
         <button 
           type="submit" 
           disabled={isLoading}
-          className="w-full py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold rounded-lg shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full py-3 bg-ink hover:bg-purple-700 text-white font-bold rounded-lg shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <>

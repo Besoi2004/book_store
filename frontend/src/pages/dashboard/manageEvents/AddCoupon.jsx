@@ -81,7 +81,7 @@ const AddCoupon = () => {
                     title: "Thành công!",
                     text: "Cập nhật mã giảm giá thành công!",
                     icon: "success",
-                    confirmButtonColor: "#3085d6",
+                    confirmButtonColor: "#1f2b4d",
                 });
             } else {
                 await createCoupon(couponData).unwrap();
@@ -89,7 +89,7 @@ const AddCoupon = () => {
                     title: "Thành công!",
                     text: "Tạo mã giảm giá thành công!",
                     icon: "success",
-                    confirmButtonColor: "#3085d6",
+                    confirmButtonColor: "#1f2b4d",
                 });
                 reset();
             }
@@ -109,7 +109,7 @@ const AddCoupon = () => {
     return (
         <div className="max-w-4xl mx-auto md:p-6 p-3">
             {/* Header */}
-            <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl shadow-lg p-6 mb-6">
+            <div className="bg-ink rounded-xl p-6 mb-6">
                 <h2 className="text-3xl font-bold text-white flex items-center gap-3">
                     <FaTicketAlt className="w-8 h-8" />
                     {isEditMode ? 'Chỉnh sửa mã giảm giá' : 'Tạo mã giảm giá mới'}
@@ -322,7 +322,7 @@ const AddCoupon = () => {
                     <button
                         type="submit"
                         disabled={isCreating || isUpdating}
-                        className="px-6 py-3 text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 rounded-lg font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-6 py-3 text-white bg-ink hover:bg-purple-700 rounded-lg font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isCreating || isUpdating ? 'Đang xử lý...' : (isEditMode ? 'Cập nhật' : 'Tạo mã giảm giá')}
                     </button>

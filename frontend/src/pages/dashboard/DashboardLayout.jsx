@@ -1,12 +1,10 @@
-import axios from 'axios';
 import React from 'react'
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
-import Loading from '../../components/Loading';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { HiViewGridAdd } from 'react-icons/hi';
 import { MdOutlineManageHistory, MdDashboard, MdHome, MdShoppingCart, MdEmail } from 'react-icons/md';
-import { FiSettings, FiBell, FiLogOut } from 'react-icons/fi';
+import { FiLogOut } from 'react-icons/fi';
+import { HiOutlineMenu } from 'react-icons/hi';
 import { FaUsers, FaTicketAlt, FaCrown } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
@@ -15,23 +13,16 @@ import { useNavigate } from 'react-router-dom';
 const DashboardLayout = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const [adminInfo, setAdminInfo] = useState(null);
-
-    useEffect(() => {
-        // Decode JWT token to get admin info
-        const token = localStorage.getItem('token');
-        if (token) {
-            try {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                setAdminInfo({
-                    username: payload.username || 'Admin',
-                    role: payload.role || 'admin'
-                });
-            } catch (error) {
-                console.error('Error decoding token:', error);
-            }
+    // Admin name and role come from the JWT payload (display only; the server checks the token)
+    const [adminInfo] = useState(() => {
+        try {
+            const payload = JSON.parse(atob(localStorage.getItem('token').split('.')[1]));
+            return { username: payload.username || 'Admin', role: payload.role || 'admin' };
+        } catch {
+            return null;
         }
-    }, []);
+    });
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const handleLogout = () => {
         localStorage.removeItem('token');
@@ -91,107 +82,102 @@ const DashboardLayout = () => {
         }
     ];
 
+  const nav = (
+    <nav className="flex flex-col px-3 py-4 gap-1" aria-label="Quản trị">
+      {menuItems.map((item) => {
+        const active = isActive(item.path);
+        return (
+          <Link
+            key={item.path}
+            to={item.path}
+            onClick={() => setMenuOpen(false)}
+            aria-current={active ? 'page' : undefined}
+            className={`relative flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-sm transition-colors ${
+              active ? 'bg-surface text-ink font-semibold' : 'text-muted hover:bg-surface hover:text-ink'
+            }`}
+          >
+            {active && <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-primary" />}
+            <span className="shrink-0">{item.icon}</span>
+            <span>{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
+  const brand = (
+    <Link to="/" className="flex items-center gap-2 h-16 px-5 border-b border-ink/10 shrink-0" aria-label="Về trang chủ cửa hàng">
+      <span className="w-8 h-8 rounded-md bg-ink text-primary flex items-center justify-center text-sm font-bold">HV</span>
+      <span className="leading-tight">
+        <span className="block text-sm font-semibold text-ink">Tiệm Sách Hư Vô</span>
+        <span className="block text-xs text-muted">Quản trị</span>
+      </span>
+    </Link>
+  );
+
+  const current = menuItems.find((i) => isActive(i.path));
+
   return (
-    <section className="flex md:bg-gray-100 min-h-screen overflow-hidden">
+    <section className="flex min-h-screen bg-surface font-primary text-ink">
       {/* Sidebar */}
-      <aside className="hidden sm:flex sm:flex-col w-64 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 shadow-2xl">
-        {/* Logo */}
-        <Link to="/" className="flex items-center justify-between h-20 px-6 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 transition-all duration-300">
-          <div className="flex items-center space-x-3">
-            
-            <div>
-              <h2 className="text-white font-bold text-lg">Tiệm Sách Hư Vô</h2>
-              <p className="text-purple-200 text-xs">Admin Panel</p>
-            </div>
-          </div>
-        </Link>
-
-        {/* Navigation */}
-        <div className="flex-grow flex flex-col justify-between">
-          <nav className="flex flex-col px-4 py-6 space-y-2">
-            {menuItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-300 ${
-                  isActive(item.path)
-                    ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg shadow-purple-500/50'
-                    : 'text-gray-400 hover:bg-gray-700 hover:text-white'
-                }`}
-              >
-                <span className={`flex-shrink-0 ${isActive(item.path) ? 'text-white' : 'text-gray-400 group-hover:text-purple-400'}`}>
-                  {item.icon}
-                </span>
-                <div className="ml-3 flex-1">
-                  <p className={`text-sm font-semibold ${isActive(item.path) ? 'text-white' : 'text-gray-300'}`}>
-                    {item.label}
-                  </p>
-                  <p className={`text-xs ${isActive(item.path) ? 'text-purple-100' : 'text-gray-500 group-hover:text-gray-400'}`}>
-                    {item.description}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </nav>
-
-          {/* Bottom Actions */}
-          <div className="border-t border-gray-700 px-4 py-4">
-            <Link to="/" className="flex items-center px-4 py-3 rounded-lg text-gray-400 hover:bg-gray-700 hover:text-white transition-all duration-300 mb-2">
-              <MdHome className="h-5 w-5" />
-              <span className="ml-3 text-sm font-medium">Về trang chủ</span>
-            </Link>
-          </div>
+      <aside className="hidden md:flex md:flex-col w-64 shrink-0 bg-white border-r border-ink/10 sticky top-0 h-screen">
+        {brand}
+        <div className="flex-1 overflow-y-auto">{nav}</div>
+        <div className="border-t border-ink/10 p-3">
+          <Link to="/" className="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-sm text-muted hover:bg-surface hover:text-ink transition-colors">
+            <MdHome className="h-5 w-5" />
+            Về trang cửa hàng
+          </Link>
         </div>
       </aside>
 
+      {/* Mobile drawer */}
+      {menuOpen && (
+        <div className="md:hidden fixed inset-0 z-50 flex">
+          <div className="absolute inset-0 bg-ink/40" onClick={() => setMenuOpen(false)} />
+          <aside id="admin-menu" className="relative w-72 max-w-[85%] bg-white h-full flex flex-col">
+            {brand}
+            <div className="flex-1 overflow-y-auto">{nav}</div>
+          </aside>
+        </div>
+      )}
+
       {/* Main Content */}
-      <div className="flex-grow text-gray-800">
-        {/* Header */}
-        <header className="flex items-center h-16 px-6 sm:px-10 bg-white border-b border-gray-100 shadow-sm">
-          {/* Mobile menu button */}
-          <button className="block sm:hidden relative flex-shrink-0 p-2 mr-4 text-gray-600 hover:bg-gray-100 rounded-full">
-            <span className="sr-only">Menu</span>
-            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="h-6 w-6">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" />
-            </svg>
+      <div className="flex-1 min-w-0">
+        <header className="sticky top-0 z-40 flex items-center h-16 px-4 md:px-8 bg-white border-b border-ink/10">
+          <button
+            className="md:hidden w-11 h-11 -ml-2 mr-2 flex items-center justify-center rounded-full text-ink hover:bg-surface"
+            onClick={() => setMenuOpen(true)}
+            aria-expanded={menuOpen}
+            aria-controls="admin-menu"
+            aria-label="Mở menu quản trị"
+          >
+            <HiOutlineMenu className="h-6 w-6" />
           </button>
 
-          {/* Page breadcrumb / title area */}
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-1 bg-gradient-to-b from-purple-500 to-blue-500 rounded-full"></div>
-            <span className="text-gray-400 text-sm font-medium">Admin Panel</span>
-          </div>
+          <p className="text-sm font-medium text-ink truncate">{current?.label || 'Quản trị'}</p>
 
-          {/* Right Actions */}
-          <div className="flex flex-shrink-0 items-center ml-auto space-x-3">
-            {/* User Profile */}
-            <div className="flex items-center gap-3 px-3 py-1.5 bg-gray-50 hover:bg-gray-100 rounded-xl transition-all duration-200 cursor-pointer">
-              <span className="h-8 w-8 bg-gradient-to-br from-purple-500 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">
+          <div className="flex items-center ml-auto gap-2">
+            <div className="flex items-center gap-2 pl-1 pr-3 min-h-[44px]">
+              <span className="h-8 w-8 bg-ink text-white rounded-full flex items-center justify-center font-semibold text-sm">
                 {adminInfo?.username?.charAt(0).toUpperCase() || 'A'}
               </span>
-              <div className="hidden md:flex md:flex-col leading-tight">
-                <span className="font-semibold text-gray-800 text-sm">{adminInfo?.username || 'Admin'}</span>
-                <span className="text-xs text-gray-400 capitalize">{adminInfo?.role || 'Admin'}</span>
-              </div>
+              <span className="hidden md:flex flex-col leading-tight">
+                <span className="text-sm font-medium text-ink">{adminInfo?.username || 'Admin'}</span>
+                <span className="text-xs text-muted">Quản trị viên</span>
+              </span>
             </div>
-
-            {/* Divider */}
-            <div className="h-8 w-px bg-gray-200"></div>
-
-            {/* Logout */}
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-3 py-2 text-red-500 hover:bg-red-50 hover:text-red-600 rounded-xl transition-all duration-200"
-              title="Đăng xuất"
+              className="flex items-center gap-2 min-h-[44px] px-3 rounded-lg text-sm text-Favorite hover:bg-surface transition-colors"
             >
               <FiLogOut className="h-4 w-4" />
-              <span className="hidden lg:inline text-sm font-medium">Đăng xuất</span>
+              <span className="hidden lg:inline font-medium">Đăng xuất</span>
             </button>
           </div>
         </header>
 
-        {/* Main Content Area */}
-        <main className="p-6 sm:p-10 space-y-6 bg-gray-50 min-h-[calc(100vh-80px)]">
+        <main className="p-4 md:p-8 space-y-6">
           <Outlet/>
         </main>
       </div>
