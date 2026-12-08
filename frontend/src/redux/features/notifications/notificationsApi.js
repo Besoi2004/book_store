@@ -1,12 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import getAuthToken from '../../../utils/getAuthToken';
 import getBaseUrl from "../../../utils/baseURL";
 
 const notificationsApi = createApi({
   reducerPath: "notificationsApi",
   baseQuery: fetchBaseQuery({
     baseUrl: `${getBaseUrl()}/api/notifications`,
-    prepareHeaders: (headers) => {
-      const token = localStorage.getItem("token");
+    prepareHeaders: async (headers) => {
+      const token = await getAuthToken();
       if (token) {
         headers.set("Authorization", `Bearer ${token}`);
       }

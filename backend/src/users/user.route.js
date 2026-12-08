@@ -3,6 +3,7 @@ const User = require('./user.model');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const verifyAdminToken = require('../middleware/verifyAdminToken');
+const verifyUserToken = require('../middleware/verifyUserToken');
 
 const router =  express.Router();
 
@@ -82,16 +83,8 @@ router.post("/create-admin", verifyAdminToken, async (req, res) => {
     }
 })
 
-// Helper function to calculate tier based on rewardPoints
-const calculateTier = (rewardPoints) => {
-    if (rewardPoints >= 5000) return 'diamond';
-    if (rewardPoints >= 2000) return 'gold';
-    if (rewardPoints >= 500) return 'silver';
-    return 'bronze';
-};
-
 // Get all users (Admin only)
-router.get("/", async (req, res) => {
+router.get("/", verifyAdminToken, async (req, res) => {
     try {
         const users = await User.find().select('-password').sort({ createdAt: -1 });
         return res.status(200).json(users);
@@ -102,7 +95,7 @@ router.get("/", async (req, res) => {
 });
 
 // Get user profile by email
-router.get("/:email", async (req, res) => {
+router.get("/:email", verifyUserToken, async (req, res) => {
     const { email } = req.params;
     try {
         const user = await User.findOne({ email }).select('-password');
@@ -118,7 +111,7 @@ router.get("/:email", async (req, res) => {
 });
 
 // Update user profile (or create if doesn't exist)
-router.put("/:email", async (req, res) => {
+router.put("/:email", verifyUserToken, async (req, res) => {
     const { email } = req.params;
     const { username, phone, address, ward, district, city, country, avatar } = req.body;
     
@@ -174,48 +167,8 @@ router.put("/:email", async (req, res) => {
     }
 });
 
-// Add rewardPoints to user (called after order completion)
-router.put("/:email/rewardPoints", async (req, res) => {
-    const { email } = req.params;
-    const { rewardPoints: pointsToAdd } = req.body;
-    
-    try {
-        const user = await User.findOne({ email });
-        if (!user) {
-            return res.status(404).send({ message: "User not found!" });
-        }
-        
-        const oldPoints = user.rewardPoints;
-        const oldTier = user.tier;
-        
-        // Add rewardPoints
-        user.rewardPoints += pointsToAdd;
-        
-        // Calculate and update tier
-        const newTier = calculateTier(user.rewardPoints);
-        user.tier = newTier;
-        
-        await user.save();
-        
-        // Check if tier upgraded
-        const tierUpgraded = oldTier !== newTier;
-        
-        return res.status(200).json({
-            message: "RewardPoints added successfully",
-            rewardPoints: user.rewardPoints,
-            tier: user.tier,
-            tierUpgraded,
-            previousTier: oldTier,
-            pointsAdded: pointsToAdd
-        });
-    } catch (error) {
-        console.error("Failed to add rewardPoints", error);
-        res.status(500).send({ message: "Failed to add rewardPoints" });
-    }
-});
-
 // Get user's favorite books
-router.get("/:email/favorites", async (req, res) => {
+router.get("/:email/favorites", verifyUserToken, async (req, res) => {
     const { email } = req.params;
     try {
         const user = await User.findOne({ email }).populate('favoriteBooks');
@@ -231,7 +184,7 @@ router.get("/:email/favorites", async (req, res) => {
 });
 
 // Toggle favorite book
-router.post("/:email/favorites/:bookId", async (req, res) => {
+router.post("/:email/favorites/:bookId", verifyUserToken, async (req, res) => {
     const { email, bookId } = req.params;
     const Book = require('../books/book.model');
     
@@ -347,7 +300,7 @@ router.delete("/:id", verifyAdminToken, async (req, res) => {
 });
 
 // Reveal rank coupon code (when user clicks gift box)
-router.post("/:email/reveal-rank-coupon", async (req, res) => {
+router.post("/:email/reveal-rank-coupon", verifyUserToken, async (req, res) => {
     const { email } = req.params;
     const { rankId } = req.body;
     

@@ -2,10 +2,11 @@ const express = require('express');
 const Coupon = require('./coupon.model');
 const User = require('../users/user.model');
 const Rank = require('../ranks/rank.model');
+const verifyAdminToken = require('../middleware/verifyAdminToken');
 const router = express.Router();
 
 // Get all coupons (Admin)
-router.get("/", async (req, res) => {
+router.get("/", verifyAdminToken, async (req, res) => {
     try {
         const coupons = await Coupon.find().sort({ createdAt: -1 });
         return res.status(200).json(coupons);
@@ -79,7 +80,7 @@ router.get("/validate/:code", async (req, res) => {
 });
 
 // Create new coupon (Admin)
-router.post("/", async (req, res) => {
+router.post("/", verifyAdminToken, async (req, res) => {
     try {
         const couponData = req.body;
         
@@ -111,7 +112,7 @@ router.post("/", async (req, res) => {
 });
 
 // Update coupon (Admin)
-router.put("/:id", async (req, res) => {
+router.put("/:id", verifyAdminToken, async (req, res) => {
     try {
         const { id } = req.params;
         const updateData = req.body;
@@ -138,7 +139,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // Delete coupon (Admin)
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", verifyAdminToken, async (req, res) => {
     try {
         const { id } = req.params;
         const coupon = await Coupon.findByIdAndDelete(id);
@@ -157,7 +158,7 @@ router.delete("/:id", async (req, res) => {
 });
 
 // Toggle coupon active status (Admin)
-router.patch("/:id/toggle", async (req, res) => {
+router.patch("/:id/toggle", verifyAdminToken, async (req, res) => {
     try {
         const { id } = req.params;
         const coupon = await Coupon.findById(id);

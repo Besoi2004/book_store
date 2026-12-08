@@ -15,8 +15,11 @@ if (!cached) {
 async function connectDB() {
     if (cached.conn) return cached.conn;
     if (!cached.promise) {
-        if (!process.env.DB_URL) throw new Error('DB_URL environment variable is not set!');
-        cached.promise = mongoose.connect(process.env.DB_URL, {
+        // MONGODB_URI is the name the Vercel Marketplace Atlas integration injects
+        const dbUrl = process.env.DB_URL || process.env.MONGODB_URI;
+        if (!dbUrl) throw new Error('DB_URL (or MONGODB_URI) environment variable is not set!');
+        cached.promise = mongoose.connect(dbUrl, {
+            dbName: 'bookstore', // the Atlas URI from Vercel has no database in its path
             autoIndex: false,
             bufferCommands: false,
             serverSelectionTimeoutMS: 10000,

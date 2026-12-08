@@ -74,35 +74,10 @@ const deleteBook = async (req, res) => {
     }
 };
 
-const toggleFavorite = async (req, res) => {
-    try {
-        const {id} = req.params;
-        const {increment} = req.body; // true to add favorite, false to remove
-        const book = await Book.findById(id);
-        if(!book){
-            return res.status(404).send({message: "Book not found"});
-        }
-        
-        // Increment or decrement favorites count
-        if(increment) {
-            book.favorites = (book.favorites || 0) + 1;
-        } else {
-            book.favorites = Math.max((book.favorites || 0) - 1, 0);
-        }
-        
-        await book.save();
-        res.status(200).send({message: "Favorites updated successfully", book: book});
-    } catch (error) {
-        console.error("Error updating favorites:", error);
-        res.status(500).send({message: "Failed to update favorites"});
-    }
-};
-
 module.exports = {
     postABook,
     getAllBooks,
     getSingleBook,
     updateBook,
-    deleteBook,
-    toggleFavorite
+    deleteBook
 };

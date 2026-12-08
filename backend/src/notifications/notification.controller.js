@@ -1,5 +1,8 @@
 const Notification = require("./notification.model");
 
+// Customers only touch their own notifications; someone else's id reads as 404.
+const ownedFilter = (req, id) => (req.isAdmin ? { _id: id } : { _id: id, email: req.authEmail });
+
 // Get notifications for a user
 const getUserNotifications = async (req, res) => {
   try {
@@ -30,8 +33,8 @@ const markAsRead = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const notification = await Notification.findByIdAndUpdate(
-      id,
+    const notification = await Notification.findOneAndUpdate(
+      ownedFilter(req, id),
       { isRead: true },
       { new: true }
     );
@@ -86,7 +89,7 @@ const deleteNotification = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const notification = await Notification.findByIdAndDelete(id);
+    const notification = await Notification.findOneAndDelete(ownedFilter(req, id));
 
     if (!notification) {
       return res.status(404).json({ 

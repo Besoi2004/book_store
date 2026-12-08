@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import getAuthToken from '../../../utils/getAuthToken';
 import getBaseURL from "../../../utils/baseURL.js";
 
 
@@ -7,8 +8,8 @@ const ordersApi = createApi({
     baseQuery: fetchBaseQuery({ 
         baseUrl: `${getBaseURL()}/api/orders`,
         credentials: 'include',
-        prepareHeaders: (headers) => {
-            const token = localStorage.getItem('token');
+        prepareHeaders: async (headers) => {
+            const token = await getAuthToken();
             if (token) {
                 headers.set('authorization', `Bearer ${token}`);
             }

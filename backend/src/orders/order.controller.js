@@ -4,6 +4,7 @@ const User = require('../users/user.model');
 const Notification = require('../notifications/notification.model');
 const Coupon = require('../coupons/coupon.model');
 const Rank = require('../ranks/rank.model');
+const { owns } = require('../middleware/verifyUserToken');
 
 // Helper function to calculate tier based on rewardPoints
 const calculateTier = (rewardPoints) => {
@@ -47,6 +48,9 @@ const getNotificationMessage = (status, orderName) => {
 
 const createAOrder = async (req, res) => {
     try {
+        // A customer can only order for their own account.
+        if (!req.isAdmin) req.body.email = req.authEmail;
+
         // Tính tổng rewardPoints từ các sản phẩm (nhân với số lượng)
         let totalRewardPoints = 0;
         const productsWithDetails = [];
@@ -247,6 +251,9 @@ const cancelOrder = async (req, res) => {
         const order = await Order.findById(id);
         if (!order) {
             return res.status(404).json({ message: 'Order not found' });
+        }
+        if (!owns(req, order.email)) {
+            return res.status(403).json({ message: 'Forbidden' });
         }
 
         // Chỉ cho phép hủy khi đơn hàng đang pending và thanh toán COD

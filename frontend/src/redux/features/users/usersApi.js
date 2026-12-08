@@ -1,11 +1,12 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import getAuthToken from '../../../utils/getAuthToken';
 import getBaseURL from '../../../utils/baseURL';
 
 const baseQuery = fetchBaseQuery({
     baseUrl: `${getBaseURL()}/api/users`,
     credentials: 'include',
-    prepareHeaders: (headers) => {
-        const token = localStorage.getItem('token');
+    prepareHeaders: async (headers) => {
+        const token = await getAuthToken();
         if (token) {
             headers.set('Authorization', `Bearer ${token}`);
         }
@@ -50,14 +51,6 @@ const usersApi = createApi({
             }),
             invalidatesTags: ['Users'], 
         }),
-        addRewardPoints: builder.mutation({
-            query: ({ email, rewardPoints }) => ({
-                url: `/${email}/rewardPoints`,
-                method: 'PUT',
-                body: { rewardPoints },
-            }),
-            invalidatesTags: ['Users'], 
-        }),
         getUserFavorites: builder.query({
             query: (email) => `/${email}/favorites`,
             providesTags: (result, error, email) => [{ type: 'Users', email }], 
@@ -94,7 +87,6 @@ export const {
     useUpdateUserProfileMutation,
     useUpdateUserRoleMutation,
     useDeleteUserMutation,
-    useAddRewardPointsMutation,
     useGetUserFavoritesQuery,
     useToggleFavoriteBookMutation,
     useRevealRankCouponMutation,

@@ -7,25 +7,26 @@ const {
   deleteAllNotifications,
   getUnreadCount,
 } = require("./notification.controller");
+const verifyUserToken = require("../middleware/verifyUserToken");
 
 const router = express.Router();
 
 // Get notifications for a user
-router.get("/:email", getUserNotifications);
+router.get("/:email", verifyUserToken, getUserNotifications);
 
 // Get unread count for a user
-router.get("/:email/unread/count", getUnreadCount);
+router.get("/:email/unread/count", verifyUserToken, getUnreadCount);
 
 // Mark notification as read
-router.patch("/:id/read", markAsRead);
+router.patch("/:id/read", verifyUserToken, markAsRead);
 
 // Mark all notifications as read for a user
-router.patch("/:email/read-all", markAllAsRead);
+router.patch("/:email/read-all", verifyUserToken, markAllAsRead);
 
 // Delete notification
-router.delete("/:id", deleteNotification);
+router.delete("/:id", verifyUserToken, deleteNotification);
 
 // Delete all notifications for a user
-router.delete("/:email/all", deleteAllNotifications);
+router.delete("/:email/all", verifyUserToken, deleteAllNotifications);
 
 module.exports = router;

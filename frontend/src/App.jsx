@@ -17,7 +17,7 @@ function App() {
     <TierNotificationProvider>
       <ScrollToTop />
       <Navbar />
-      <main className='min-h-screen max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12 py-6 font-primary'>
+      <main id='main' className='min-h-screen max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12 py-6 font-primary'>
         <Outlet />
       </main>
       <Footer />

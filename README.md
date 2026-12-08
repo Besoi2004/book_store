@@ -145,7 +145,22 @@ npm run init-ranks
 
 ```bash
 cd backend
-node createAdmin.js
+node createAdmin.js <username> <email> [password]
+```
+
+Bỏ trống password: script tự sinh mật khẩu và ghi vào `backend/.admin.local` (đã gitignore). Chạy lại với cùng username/email để đặt lại mật khẩu.
+
+### MongoDB local bằng Docker (tuỳ chọn)
+
+```bash
+docker run -d --name bookstore-mongo --restart unless-stopped -p 127.0.0.1:27018:27017 -v bookstore-mongo-data:/data/db mongo:7
+```
+
+Đặt `DB_URL=mongodb://127.0.0.1:27018/bookstore` trong `backend/.env`, và `VITE_API_URL=http://localhost:5000` trong `frontend/.env.local`. Nạp 20 sách mẫu vào database trống:
+
+```bash
+cd backend
+node seedBooks.js
 ```
 
 ---

@@ -6,7 +6,8 @@
     "start": "node index.js",
     "start:dev": "nodemon index.js",
     "init-ranks": "node initializeRanks.js",
-    "init-ranks:force": "node initializeRanks.js --force"
+    "init-ranks:force": "node initializeRanks.js --force",
+    "test": "node --test test/auth.test.js"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +18,7 @@
     "cors": "^2.8.6",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "firebase-admin": "^14.5.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.1.5"
   },

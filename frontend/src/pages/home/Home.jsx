@@ -4,7 +4,6 @@ import FlashSale from './FlashSale'
 import Recommended from './Recommended'
 import RewardsBanner from './RewardsBanner'
 import ContactBanner from './ContactBanner'
-import Footer from '../../components/Footer'
 
 const Home = () => {
     return (

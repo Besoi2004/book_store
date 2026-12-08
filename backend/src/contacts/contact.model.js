@@ -56,7 +56,8 @@ const contactSchema = new mongoose.Schema(
 
 // Index for efficient querying
 contactSchema.index({ status: 1, createdAt: -1 });
-contactSchema.index({ email: 1 });
+// Single-key email index is declared on the field with `index: true` above.
+// Removed duplicate explicit index declaration to avoid Mongoose duplicate index warning.
 
 const Contact = mongoose.model("Contact", contactSchema);
 

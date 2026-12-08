@@ -1,11 +1,13 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import getAuthToken from '../../../utils/getAuthToken';
 import getBaseURL from '../../../utils/baseURL';
+import usersApi from '../users/usersApi';
 
 const baseQuery = fetchBaseQuery({
     baseUrl: `${getBaseURL()}/api/books`,
     credentials: 'include',
-    prepareHeaders: (headers) => {
-        const token = localStorage.getItem('token');
+    prepareHeaders: async (headers) => {
+        const token = await getAuthToken();
         if (token) {
             headers.set('Authorization', `Bearer ${token}`);
         }
@@ -56,6 +58,13 @@ const booksApi = createApi({
                 method: 'POST',
             }),
             invalidatesTags: ['Books'],
+            // favorites list lives in usersApi; refresh it so every heart updates
+            async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+                    dispatch(usersApi.util.invalidateTags(['Users']));
+                } catch { /* caller shows the error */ }
+            },
         }),
         fetchSoldStats: builder.query({
             query: () => '/sold-stats',

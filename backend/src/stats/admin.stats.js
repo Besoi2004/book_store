@@ -4,8 +4,9 @@ const router = express.Router();
 const Order = require('../orders/order.model');
 const Book = require('../books/book.model');
 const User = require('../users/user.model');
+const verifyAdminToken = require('../middleware/verifyAdminToken');
 
-router.get("/", async (req, res) => {
+router.get("/", verifyAdminToken, async (req, res) => {
     try {
         const [
             totalOrders,
