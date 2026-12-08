@@ -88,9 +88,10 @@ export const AuthProvide = ({ children }) => {
             if (user) {
                 try {
                     // Fetch user data from MongoDB backend using /api/users endpoint
-                    const response = await axios.get(`${getBaseURL()}/api/users/${user.email}`);
-                    
-                    if (response.data) {
+                    // 404 = first sign-in, not an error: fall through and create the user
+                    const response = await axios.get(`${getBaseURL()}/api/users/${user.email}`, { validateStatus: s => s === 200 || s === 404 });
+
+                    if (response.status === 200) {
                         // Merge Firebase auth data with MongoDB user data
                         const fullUserData = {
                             ...user,
