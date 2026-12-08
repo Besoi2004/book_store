@@ -72,7 +72,7 @@ const Checkout = () => {
                         }, 1000);
                         
                         Swal.fire({
-                            title: "Đơn hàng đã được xác nhận!",
+                            title: "Đặt hàng thành công!",
                             html: `
                                 <p>Đơn hàng của bạn đã được đặt thành công!</p>
                                 <p class="mt-2 text-green-600 font-bold">+${pointsToAdd} điểm thưởng</p>
@@ -84,7 +84,7 @@ const Checkout = () => {
                         });
                     } else {
                         Swal.fire({
-                            title: "Đơn hàng đã được xác nhận!",
+                            title: "Đặt hàng thành công!",
                             html: `
                                 <p>Đơn hàng của bạn đã được đặt thành công!</p>
                                 <p class="mt-2 text-green-600 font-bold">+${pointsToAdd} điểm thưởng</p>
@@ -98,7 +98,7 @@ const Checkout = () => {
                     console.error('Error adding points:', pointsError);
                     // Still show success for order even if points fail
                     Swal.fire({
-                        title: "Đơn hàng đã được xác nhận!",
+                        title: "Đặt hàng thành công!",
                         text: "Đơn hàng của bạn đã được đặt thành công!",
                         icon: "success",
                         confirmButtonColor: "#1f2b4d",
@@ -107,7 +107,7 @@ const Checkout = () => {
                 }
             } else {
                 Swal.fire({
-                    title: "Đơn hàng đã được xác nhận!",
+                    title: "Đặt hàng thành công!",
                     text: "Đơn hàng của bạn đã được đặt thành công!",
                     icon: "success",
                     confirmButtonColor: "#1f2b4d",

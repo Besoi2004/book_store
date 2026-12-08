@@ -245,7 +245,7 @@ const CartPage = () => {
             const totalSavings = tierDiscountAmount + couponDiscountAmount;
             
             Swal.fire({
-                title: "Đơn hàng đã được xác nhận!",
+                title: "Đặt hàng thành công!",
                 html: `
                     <p>Đơn hàng của bạn đã được đặt thành công!</p>
                     <p class="mt-2"><strong>Phương thức:</strong> ${paymentMethodText}</p>
