@@ -67,7 +67,7 @@ const Navbar = () => {
             <nav className="max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12 h-16 flex items-center gap-6" aria-label="Chính">
                 <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Tiệm Sách Hư Vô, trang chủ">
                     <span className="w-8 h-8 rounded-md bg-ink text-primary flex items-center justify-center text-sm font-bold">HV</span>
-                    <span className="text-lg font-semibold text-ink tracking-tight">Tiệm Sách Hư Vô</span>
+                    <span className="hidden min-[400px]:inline text-lg font-semibold text-ink tracking-tight">Tiệm Sách Hư Vô</span>
                 </Link>
 
                 <ul className="hidden md:flex items-center gap-7 mx-auto">
