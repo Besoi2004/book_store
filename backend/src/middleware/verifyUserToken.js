@@ -1,9 +1,21 @@
 const jwt = require('jsonwebtoken');
-const { initializeApp, getApps } = require('firebase-admin/app');
-const { getAuth } = require('firebase-admin/auth');
 
-// verifyIdToken only needs the project id (it checks Google's public certs), no service account.
-if (!getApps().length) initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID });
+// Firebase ID tokens are RS256 JWTs signed by Google's public keys; no service account needed.
+// jose is ESM-only, so it is loaded with import() (require() of ESM breaks on Vercel's runtime).
+const FIREBASE_JWKS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+let jwks;
+const verifyFirebaseToken = async (token) => {
+    const { createRemoteJWKSet, jwtVerify } = await import('jose');
+    jwks ??= createRemoteJWKSet(new URL(FIREBASE_JWKS));
+    const projectId = process.env.FIREBASE_PROJECT_ID;
+    const { payload } = await jwtVerify(token, jwks, {
+        issuer: `https://securetoken.google.com/${projectId}`,
+        audience: projectId,
+        algorithms: ['RS256'],
+    });
+    if (!payload.sub) throw new Error('Token has no subject');
+    return payload;
+};
 
 // Accepts an admin JWT, or a Firebase ID token whose email matches :email (when the route has one).
 // Sets req.isAdmin and req.authEmail so controllers can check ownership of :id resources.
@@ -23,7 +35,7 @@ const verifyUserToken = async (req, res, next) => {
     } catch { /* not an admin JWT, try Firebase */ }
 
     try {
-        const decoded = await getAuth().verifyIdToken(token);
+        const decoded = await verifyFirebaseToken(token);
         req.authEmail = decoded.email?.toLowerCase();
     } catch (err) {
         return res.status(401).json({ message: 'Invalid or expired token' });
